@@ -46,8 +46,6 @@
       var pair = firstB ? [b[i], h[i]] : [h[i], b[i]];
       pair.forEach(function (x) { if (x) gs.push(x); });
     }
-    // atölye videoları her turda serilerin arasına serpiştirilir
-    shuffle(SLIDES.filter(function (s) { return s.video; })).forEach(function (v) { gs.splice(1 + Math.floor(Math.random() * gs.length), 0, [v]); });
     // bakım kanalı: ?s=Seri Adı ilk turda o seriyi başa alır (denetim için)
     var want = new URLSearchParams(location.search).get('s');
     if (want && !refill.done) {
@@ -120,7 +118,8 @@
   }
 
   // Kontrol: sağ ok ve sağa kaydırma önceki slayta, sol ok ve sola kaydırma sonraki slayta geçer (geçiş sürerken girdi yok sayılır)
-  var curTimer = null, lastAt = 0, hist = [], seen = 0, clockLast = false, sinceVideo = 0;
+  var curTimer = null, lastAt = 0, hist = [], seen = 0, clockLast = false, sinceVideo = 0, videoNext = false, vIdx = 0;
+  var VIDS = SLIDES.filter(function (s) { return s.video; }); // sıra: 4 slayt > saat > video > 4 slayt
   function gate(back) {
     if (Date.now() - lastAt < TRANS || (back && !hist.length)) return;
     clearTimeout(curTimer);
@@ -147,7 +146,8 @@
         s = { video: rv.video, title: String(rv.title).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }), topic: lastTopic };
         window.RemoteVideos.lastId = rv.id; sinceVideo = 0;
       }
-      else if (seen > 0 && seen % 4 === 0 && !clockLast) { s = { clock: true, topic: lastTopic }; clockLast = true; }
+      else if (videoNext && VIDS.length) { s = VIDS[vIdx++ % VIDS.length]; videoNext = false; }
+      else if (seen > 0 && seen % 4 === 0 && !clockLast) { s = { clock: true, topic: lastTopic }; clockLast = true; videoNext = true; }
       else { if (!queue.length) refill(); s = queue.shift(); clockLast = false; seen++; sinceVideo++; }
       timer = setTimeout(next, s.clock ? CLOCK_MS : s.video ? 600000 : DWELL); // video: bitince erken geçilir, 10 dk yedek süre
       curTimer = timer; lastAt = Date.now();
