@@ -84,8 +84,7 @@
     el.className = 'slide'; el.dataset.topic = s.topic;
     if (s.video) {
       el.className = 'slide vslide';
-      el.innerHTML = '<div class="top"><span class="tag">ATÖLYEMİZDEN</span></div>' +
-        '<video muted playsinline preload="auto" src="' + s.video + '"></video><div class="vcap">' + s.title + '</div>';
+      el.innerHTML = '<video muted playsinline preload="auto" src="' + s.video + '"></video>'; // yazılar videonun kendi kurgusunda var
       return { el: el, run: function (root, advance) {
         var v = root.querySelector('video');
         v.addEventListener('ended', advance); v.addEventListener('error', advance); // yüklenemeyen video atlanır
