@@ -98,7 +98,7 @@
       ? { html: '<div class="v3d"></div>', run: function (root) { return window.mount3D(root.querySelector('.v3d'), s.model); } }
       : s.visual();
     var dots = '';
-    for (var d = 0; d < s.parts; d++) dots += '<i class="' + (d < s.part ? 'on' : '') + '"></i>';
+    for (var d = 0; d < s.parts; d++) dots += '<i style="--i:' + d + '" class="' + (d < s.part ? 'on' : '') + '"></i>';
     el.innerHTML = '<div class="top"><span class="tag">' + tag + '</span></div>' +
       '<div class="left"><div class="eyebrow"><span>' + s.series + '</span><span class="dots">' + dots + '</span></div><h1>' + s.title + '</h1><ul>' + s.points.map(function (p, i) { return '<li style="--d:' + (0.6 + i * 0.4) + 's">' + p + '</li>'; }).join('') + '</ul></div>' +
       '<div class="vis' + (use3d ? ' v3' : '') + '">' + v.html + '</div>' +
