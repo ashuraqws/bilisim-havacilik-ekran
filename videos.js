@@ -4,4 +4,5 @@
      { file: 'videos/atolye1.mp4', title: 'Atölyede devre kurulumu' },
 */
 window.VIDEOS = [
+  { file: 'videos/kurs-video.mp4', title: 'Kursumuzdan' },
 ];

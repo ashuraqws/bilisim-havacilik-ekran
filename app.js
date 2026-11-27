@@ -149,7 +149,7 @@
       }
       else if (seen > 0 && seen % 4 === 0 && !clockLast) { s = { clock: true, topic: lastTopic }; clockLast = true; }
       else { if (!queue.length) refill(); s = queue.shift(); clockLast = false; seen++; sinceVideo++; }
-      timer = setTimeout(next, s.clock ? CLOCK_MS : s.video ? 180000 : DWELL); // video: bitince erken geçilir, 3 dk yedek süre
+      timer = setTimeout(next, s.clock ? CLOCK_MS : s.video ? 600000 : DWELL); // video: bitince erken geçilir, 10 dk yedek süre
       curTimer = timer; lastAt = Date.now();
       var b = build(s), old = current;
       if (old && back !== true) { hist.push(old.s); if (hist.length > 50) hist.shift(); }
